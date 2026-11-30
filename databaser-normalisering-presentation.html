@@ -97,7 +97,8 @@
   .fraga { font-size: clamp(1.05rem, 2.4vw, 1.3rem); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; margin: 0 0 16px; }
 
   /* Bild som behöver mer bredd än resten, t.ex. två kodrutor bredvid varandra */
-  .slide.bredare { width: min(96vw, 1240px); margin-inline: calc((100% - min(96vw, 1240px)) / 2); }
+  .slide.bredare { width: min(96vw, 1240px); position: relative; left: 50%; transform: translateX(-50%); }
+  .slide.bredare pre { font-size: clamp(12px, 1.25vw, 15px); }
 
   .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 24px; }
   .controls button { font: inherit; font-weight: 600; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; cursor: pointer; }
@@ -934,7 +935,8 @@ WHERE GenreId = 26;
 DELETE FROM Genre
 WHERE GenreId = 26;</code></pre>
 <pre><code>// C
-var svenskPop = new Genre { GenreId = 26, Name = "Svensk pop" };
+var svenskPop = new Genre {
+    GenreId = 26, Name = "Svensk pop" };
 genres.Add(svenskPop);
 
 // R
