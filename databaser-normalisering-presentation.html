@@ -94,6 +94,8 @@
   .citat { text-align: center; font-size: clamp(1.3rem, 3.5vw, 1.8rem); font-style: italic; margin: 24px 0 8px; }
   .slide .liten-kod pre { font-size: clamp(12px, 1.7vw, 15px); }
 
+  .fraga { font-size: clamp(1.05rem, 2.4vw, 1.3rem); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; margin: 0 0 16px; }
+
   .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 24px; }
   .controls button { font: inherit; font-weight: 600; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; cursor: pointer; }
   .controls button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
@@ -256,6 +258,7 @@
 
 <section class="slide">
   <h2>A1. Visa alla genrer</h2>
+<p class="fraga"><b>Fråga A1:</b> Visa alla genrer.</p>
 <pre><code class="sql nohighlight">SELECT * FROM Genre;</code></pre>
 <p class="big"><b>25 rader</b></p>
 <p class="box"><code>*</code> betyder alla kolumner.</p>
@@ -263,6 +266,7 @@
 
 <section class="slide">
   <h2>A2. Förnamn, efternamn och land</h2>
+<p class="fraga"><b>Fråga A2:</b> Visa förnamn, efternamn och land för alla kunder.</p>
 <pre><code class="sql nohighlight">SELECT FirstName, LastName, Country
 FROM Customer;</code></pre>
 <p class="big"><b>59 rader</b></p>
@@ -270,6 +274,7 @@ FROM Customer;</code></pre>
 
 <section class="slide">
   <h2>A3. Kunder i Sverige</h2>
+<p class="fraga"><b>Fråga A3:</b> Visa alla kunder som bor i Sverige.</p>
 <pre><code class="sql nohighlight">SELECT *
 FROM Customer
 WHERE Country = 'Sweden';</code></pre>
@@ -279,6 +284,7 @@ WHERE Country = 'Sweden';</code></pre>
 
 <section class="slide">
   <h2>A4. Kunder utan företag</h2>
+<p class="fraga"><b>Fråga A4:</b> Visa alla kunder som inte har angett något företag.</p>
 <pre><code class="sql nohighlight">SELECT FirstName, LastName
 FROM Customer
 WHERE Company IS NULL;</code></pre>
@@ -288,6 +294,7 @@ WHERE Company IS NULL;</code></pre>
 
 <section class="slide">
   <h2>A5. Kunder i Norden</h2>
+<p class="fraga"><b>Fråga A5:</b> Visa kunder i Sverige, Norge, Danmark och Finland, sorterade på land och sedan efternamn.</p>
 <pre><code class="sql nohighlight">SELECT FirstName, LastName, Country
 FROM Customer
 WHERE Country IN ('Sweden', 'Norway', 'Denmark', 'Finland')
@@ -298,6 +305,7 @@ ORDER BY Country, LastName;</code></pre>
 
 <section class="slide">
   <h2>A6. Längre än tio minuter</h2>
+<p class="fraga"><b>Fråga A6:</b> Visa namn och längd i minuter för alla låtar som är längre än tio minuter.</p>
 <pre><code class="sql nohighlight">SELECT Name, Milliseconds / 60000.0 AS Minuter
 FROM Track
 WHERE Milliseconds &gt; 600000;</code></pre>
@@ -307,6 +315,7 @@ WHERE Milliseconds &gt; 600000;</code></pre>
 
 <section class="slide">
   <h2>A7. De tio längsta låtarna</h2>
+<p class="fraga"><b>Fråga A7:</b> Visa de tio längsta låtarna.</p>
 <pre><code class="sql nohighlight">SELECT TOP 10 Name, Milliseconds
 FROM Track
 ORDER BY Milliseconds DESC;</code></pre>
@@ -316,6 +325,7 @@ ORDER BY Milliseconds DESC;</code></pre>
 
 <section class="slide">
   <h2>A8. Börjar med ordet Love</h2>
+<p class="fraga"><b>Fråga A8:</b> Visa alla låtar vars namn börjar med ordet Love.</p>
 <pre><code class="sql nohighlight">SELECT Name
 FROM Track
 WHERE Name LIKE 'Love %';</code></pre>
@@ -325,6 +335,7 @@ WHERE Name LIKE 'Love %';</code></pre>
 
 <section class="slide">
   <h2>A9. Fakturor från 2023</h2>
+<p class="fraga"><b>Fråga A9:</b> Visa alla fakturor från 2023.</p>
 <pre><code class="sql nohighlight">SELECT *
 FROM Invoice
 WHERE YEAR(InvoiceDate) = 2023;</code></pre>
@@ -334,6 +345,7 @@ WHERE YEAR(InvoiceDate) = 2023;</code></pre>
 
 <section class="slide">
   <h2>A10. Totalsumma mellan 10 och 15</h2>
+<p class="fraga"><b>Fråga A10:</b> Visa fakturor där totalsumman ligger mellan 10 och 15, dyraste först.</p>
 <pre><code class="sql nohighlight">SELECT *
 FROM Invoice
 WHERE Total BETWEEN 10 AND 15
@@ -344,6 +356,7 @@ ORDER BY Total DESC;</code></pre>
 
 <section class="slide">
   <h2>A11. Länder med kunder</h2>
+<p class="fraga"><b>Fråga A11:</b> Vilka länder har kunder? Varje land en gång, i bokstavsordning.</p>
 <pre><code class="sql nohighlight">SELECT DISTINCT Country
 FROM Customer
 ORDER BY Country;</code></pre>
@@ -353,6 +366,7 @@ ORDER BY Country;</code></pre>
 
 <section class="slide">
   <h2>A12. Rapporterar inte till någon</h2>
+<p class="fraga"><b>Fråga A12:</b> Vilken anställd rapporterar inte till någon?</p>
 <pre><code class="sql nohighlight">SELECT FirstName, LastName
 FROM Employee
 WHERE ReportsTo IS NULL;</code></pre>
@@ -361,6 +375,7 @@ WHERE ReportsTo IS NULL;</code></pre>
 
 <section class="slide">
   <h2>A13. Ny genre: Svensk pop</h2>
+<p class="fraga"><b>Fråga A13:</b> Lägg till en ny genre som heter Svensk pop.</p>
 <pre><code class="sql nohighlight">INSERT INTO Genre (GenreId, Name)
 VALUES (26, N'Svensk pop');</code></pre>
 <p class="box">Högsta id var 25 – därför 26. Spara genren, vi använder den senare idag.</p>
