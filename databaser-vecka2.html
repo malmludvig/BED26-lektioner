@@ -236,12 +236,12 @@ SELECT * FROM Genre WHERE GenreId = 26;</code></pre>
   <tr><td>5</td><td>Big Ones</td><td>Aerosmith</td></tr>
 </table></div>
 <p>Samma artistnamn står på flera rader. Det kallas <b>redundans</b>: samma uppgift sparas på flera ställen. Ordet kommer från latinets <i>redundare</i>, "flöda över" – något redundant är överflödigt. I servrar och nätverk är redundans något bra, en reserv om något går sönder. I en databastabell är det oftast dåligt, eftersom samma uppgift kan bli olika på olika ställen.</p>
-<p>Det ser enkelt ut, men redundansen ger tre problem:</p>
+<p>Det ser enkelt ut, men redundansen ger tre problem. De kallas <b>anomalier</b>. Ordet kommer från grekiskans <i>anomalia</i>, "ojämnhet" – något som avviker eller inte stämmer. I en databas är en anomali ett fel som uppstår när vi ändrar, lägger till eller tar bort data, och orsaken är nästan alltid redundans.</p>
 <div class="scroll"><table>
-  <tr><th>Problem</th><th>Exempel</th></tr>
-  <tr><td><b>Ändra</b></td><td>AC/DC ska stavas om. Då måste alla deras album ändras. Missar man ett finns två olika namn – vilket är rätt? Iron Maiden har 21 album, alltså 21 rader.</td></tr>
-  <tr><td><b>Lägga till</b></td><td>En ny artist utan album kan inte sparas – det finns ingen albumrad att skriva namnet på. I riktiga Chinook finns 71 artister utan album.</td></tr>
-  <tr><td><b>Ta bort</b></td><td>Tar vi bort <i>Big Ones</i> försvinner Aerosmith helt, eftersom det var deras enda album.</td></tr>
+  <tr><th>Anomali</th><th>Exempel</th></tr>
+  <tr><td><b>Uppdateringsanomali</b><br>ändra</td><td>AC/DC ska stavas om. Då måste alla deras album ändras. Missar man ett finns två olika namn – vilket är rätt? Iron Maiden har 21 album, alltså 21 rader.</td></tr>
+  <tr><td><b>Insättningsanomali</b><br>lägga till</td><td>En ny artist utan album kan inte sparas – det finns ingen albumrad att skriva namnet på. I riktiga Chinook finns 71 artister utan album.</td></tr>
+  <tr><td><b>Borttagningsanomali</b><br>ta bort</td><td>Tar vi bort <i>Big Ones</i> försvinner Aerosmith helt, eftersom det var deras enda album.</td></tr>
 </table></div>
 <p><b>Lösningen</b> är två tabeller. Namnet står på ett ställe, och albumen pekar på artisten med en främmande nyckel. Så ser riktiga Chinook ut:</p>
 <div class="tva-kol tabellpar">
