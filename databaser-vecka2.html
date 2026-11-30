@@ -345,6 +345,7 @@ erDiagram
 
 <h2 id="del9">9. 2NF – hela nyckeln</h2>
 <p>2NF gäller när primärnyckeln består av <b>två</b> kolumner. I <code>PlaylistTrack</code> är nyckeln <b>(PlaylistId, TrackId)</b>. Varje kolumn måste bero på båda.</p>
+<p class="box"><b>Definition:</b> En tabell är i 2NF när den är i 1NF och varje kolumn utanför nycklarna beror på hela nyckeln, så att ingen del av en sammansatt nyckel ensam räcker för att bestämma kolumnens värde.</p>
 <p class="etikett">Fel</p>
 <div class="scroll"><table>
   <tr><th>PlaylistId (<span class="pk">PK</span>)</th><th>TrackId (<span class="pk">PK</span>)</th><th>PlaylistName</th></tr>
