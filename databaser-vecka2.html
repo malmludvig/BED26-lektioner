@@ -7,7 +7,7 @@
 <title>Normalisering och CRUD</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  /* Breda tabeller, t.ex. konsertbokningarna i gruppövningen */
+  /* Breda tabeller */
   .bred table { font-size: .82rem; }
   .bred th, .bred td { padding: 4px 6px; white-space: nowrap; }
   .upprepad { background: #fde68a; color: #1c2433; }
@@ -28,7 +28,7 @@
 <header class="sidhuvud">BED26 Lektionsmaterial</header>
 <nav class="kurser"><a href="databaser-vecka1.html" aria-current="true">Databaser</a><span aria-hidden="true">|</span><a href="vecka43.html">Objektorienterad programmering med C#</a></nav>
 <nav class="veckor"><a href="databaser-vecka1.html">Lektioner vecka 1</a><a href="databaser-vecka2.html" aria-current="true">Lektioner vecka 2</a></nav>
-<nav class="undermeny"><a href="databaser-normalisering-presentation.html">Måndag: Presentation</a><a href="databaser-vecka2.html" aria-current="page">Normalisering och CRUD</a><a href="databaser-gruppovning.html">Gruppövning</a></nav>
+<nav class="undermeny"><a href="databaser-normalisering-presentation.html">Måndag: Presentation</a><a href="databaser-vecka2.html" aria-current="page">Normalisering och CRUD</a></nav>
 <main>
 
 <h1>Normalisering och CRUD</h1>
@@ -57,9 +57,8 @@
   <li><a href="#del18">DELETE</a></li>
   <li><a href="#del19">Säker rutin för UPDATE och DELETE</a></li>
   <li><a href="#del20">JOIN – normaliseringen baklänges</a></li>
-  <li><a href="#del21">Gruppövning: normalisera konsertbokningar</a></li>
-  <li><a href="#del22">Övningar i Chinook: CRUD och JOIN</a></li>
-  <li><a href="#del23">Sammanfattning och inför onsdag</a></li>
+  <li><a href="#del21">Övningar i Chinook: CRUD och JOIN</a></li>
+  <li><a href="#del22">Sammanfattning och inför onsdag</a></li>
 </ol>
 <p><a href="databaser-normalisering-presentation.html">Presentationen</a> har samma innehåll som den här sidan.</p>
 </div>
@@ -73,7 +72,7 @@
   <tr><td>Constraints: <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>DEFAULT</code></td><td>Gemensam kodning</td></tr>
   <tr><td>CRUD: <code>UPDATE</code> och <code>DELETE</code> – på ett säkert sätt</td><td>Gemensam kodning</td></tr>
   <tr><td><code>JOIN</code> – normaliseringen baklänges</td><td>Gemensam kodning</td></tr>
-  <tr><td>Gruppövning: normalisera konsertbokningar</td><td>Breakout rooms, fyra per grupp</td></tr>
+  <tr><td>Övningar i Chinook: CRUD och JOIN</td><td>Eget arbete</td></tr>
   <tr><td>Reflektion och frågor inför onsdag</td><td>Alla</td></tr>
 </table></div>
 <p>Efter den här veckan ska du kunna:</p>
@@ -451,7 +450,7 @@ erDiagram
         string Name
     }
 </pre>
-<p><b>Så normaliserar du – använd det i gruppövningen:</b></p>
+<p><b>Så normaliserar du:</b></p>
 <ol>
   <li>Hitta det som gör varje rad unik – <b>primärnyckeln</b>.</li>
   <li><b>1NF:</b> en lista i en cell → flera rader.</li>
@@ -773,114 +772,8 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
 </table></div>
 <p class="box"><b>Spara normaliserat – läs med JOIN.</b> Varje uppgift ligger på ett ställe och kan inte bli motsägelsefull, men du kan alltid sätta ihop den när du behöver den. Tips: börja med <code>FROM</code> och lägg till en <code>JOIN</code> i taget. Följ kråkfötterna i ER-diagrammet – varje linje blir ett <code>ON</code>.</p>
 
-<h2 id="del21">21. Gruppövning: normalisera konsertbokningar</h2>
-<p class="box">Övningen finns också på en egen sida: <a href="databaser-gruppovning.html">Gruppövning</a>.</p>
-<p>Arbeta i grupper om <b>fyra</b> i breakout rooms. <b>En person delar skärm</b> och skriver – de andra tre tänker högt, föreslår och kontrollerar. Byt gärna vem som skriver mellan uppgifterna.</p>
-
-<p class="etikett">Kort repetition: de tre reglerna</p>
-<div class="scroll"><table>
-  <tr><th>Regel</th><th>Betyder</th><th>Fråga er</th></tr>
-  <tr><td><b>1NF</b></td><td>Ett värde per cell</td><td>Finns det en lista eller två uppgifter i samma cell?</td></tr>
-  <tr><td><b>2NF</b></td><td>Allt beror på <b>hela</b> nyckeln</td><td>Om nyckeln har två kolumner: beror kolumnen bara på den ena?</td></tr>
-  <tr><td><b>3NF</b></td><td>Allt beror <b>bara</b> på nyckeln</td><td>Beror kolumnen egentligen på en annan kolumn som inte är nyckeln?</td></tr>
-</table></div>
-
-<p>En konsertarrangör har skött alla bokningar i ett Excel-ark. Nu ska det bli en databas.</p>
-<div class="scroll bred"><table>
-  <tr><th>BokningNr</th><th>Bokningsdatum</th><th>Kund</th><th>Kontakt</th><th>Artist</th><th>Konsertdatum</th><th>Arena</th><th>Stad</th><th>Biljettyp</th><th>Pris</th><th>Antal</th></tr>
-  <tr><td>1001</td><td>2026-10-02</td><td>Anna Berg</td><td>anna.berg@mail.se, 070-111 22 33</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td><td>Ståplats</td><td>895</td><td>2</td></tr>
-  <tr><td>1001</td><td>2026-10-02</td><td>Anna Berg</td><td>anna.berg@mail.se, 070-111 22 33</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td><td>Sittplats</td><td>1095</td><td>1</td></tr>
-  <tr><td>1002</td><td>2026-10-03</td><td>Omar Ali</td><td>omar.ali@mail.se, 073-444 55 66</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td><td>Ståplats</td><td>895</td><td>4</td></tr>
-  <tr><td>1003</td><td>2026-10-05</td><td>Anna Berg</td><td>anna@jobbet.se, 070-111 22 33</td><td>Ghost</td><td>2027-03-20</td><td>Scandinavium</td><td>Göteborg</td><td>Sittplats</td><td>990</td><td>2</td></tr>
-  <tr><td>1004</td><td>2026-10-07</td><td>Lisa Ek</td><td>lisa.ek@mail.se</td><td>Ghost</td><td>2027-03-22</td><td>Avicii Arena</td><td>Stockholm</td><td>Ståplats</td><td>790</td><td>1</td></tr>
-  <tr><td>1005</td><td>2026-10-09</td><td>Omar Ali</td><td>omar.ali@mail.se, 073-444 55 66</td><td>First Aid Kit</td><td>2027-05-08</td><td>Avicii Arena</td><td>Stockholm</td><td>Sittplats</td><td>850</td><td>2</td></tr>
-</table></div>
-
-<p><b>Uppgifter:</b></p>
-<ol>
-  <li><b>Hitta problemen.</b> Var finns redundans? Ge ett exempel på varje anomali. Finns det en motsägelse i datan?</li>
-  <li><b>Primärnyckel.</b> Vad gör varje rad unik?</li>
-  <li><b>Normalisera till 3NF.</b> Gå igenom 1NF, 2NF och 3NF och dela upp tabellen. Motivera varje uppdelning med ett beroende.</li>
-  <li><b>Skapa tabellerna</b> i SSMS med mallarna nedan. Använd minst en <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> och <code>DEFAULT</code>.</li>
-  <li><b>CRUD.</b> Lägg in datan med <code>INSERT</code>. Anna har bara en e-post, <i>anna.berg@mail.se</i> – rätta det med <code>UPDATE</code>. Lisa avbokar – ta bort hennes bokning med <code>DELETE</code>. Visa alla bokningar med kundnamn, artist och arena med <code>JOIN</code>.</li>
-  <li><b>ER-diagram.</b> Ni behöver <b>inte</b> rita ett eget ER-diagram – låt SSMS rita det åt er (se stegen nedan).</li>
-</ol>
-
-<p class="etikett">SQL-mallar – kom igång snabbt</p>
-<pre><code class="sql nohighlight">-- 1. Skapa databasen och börja använda den
-CREATE DATABASE Konsert;
-GO
-USE Konsert;
-GO
-
--- 2. Skapa en tabell – fyll i kolumnerna
-CREATE TABLE Kund (
-
-);
-
--- 3. Lägg in data – fyll i värdena
-INSERT INTO Kund (Namn, Email, Telefon)
-VALUES (    ,     ,     );</code></pre>
-<p>Upprepa steg 2 och 3 för varje tabell. Skapa tabellerna på <b>en</b>-sidan först (t.ex. <code>Kund</code> före <code>Bokning</code>), annars finns det inget för främmande nyckeln att peka på.</p>
-
-<p class="etikett">ER-diagram i SSMS – snabba steg</p>
-<ol>
-  <li>I <b>Object Explorer</b>: expandera databasen <code>Konsert</code>.</li>
-  <li>Högerklicka på <b>Database Diagrams</b> → <b>New Database Diagram</b>.</li>
-  <li>Frågar SSMS om att skapa stödobjekt för diagram – välj <b>Yes</b>.</li>
-  <li>Markera alla tabeller → <b>Add</b> → <b>Close</b>.</li>
-  <li>Dra tabellerna så att linjerna syns. Spara med <b>Ctrl+S</b>.</li>
-</ol>
-<p class="box">Får ni felet <i>"does not have a valid owner"</i>? Kör <code>ALTER AUTHORIZATION ON DATABASE::Konsert TO sa;</code> och försök igen. Syns inte tabellerna – högerklicka på <b>Tables</b> och välj <b>Refresh</b>.</p>
-
-<details><summary>Fastnat? Tips</summary>
-<ul>
-  <li><code>Kontakt</code> innehåller två uppgifter i en cell.</li>
-  <li>Vad bestämmer <code>Pris</code>? Inte bokningen – titta på konserten och biljettypen.</li>
-  <li>Arenan bestämmer staden.</li>
-  <li>En konsert är en artist på en arena ett visst datum. Ge den ett eget id.</li>
-  <li>En bokning kan innehålla flera biljettyper – precis som en faktura har flera fakturarader.</li>
-  <li>Ni landar troligen på sex eller sju tabeller.</li>
-</ul>
-</details>
-
-<details><summary>Exempel 1 som inte är normaliserat – klicka för att visa</summary>
-<div class="scroll"><table>
-  <tr><th>BokningNr (<span class="pk">PK</span>)</th><th>Biljettyp (<span class="pk">PK</span>)</th><th>Antal</th><th>Kundnamn</th></tr>
-  <tr><td>1001</td><td>Ståplats</td><td>2</td><td class="upprepad">Anna Berg</td></tr>
-  <tr><td>1001</td><td>Sittplats</td><td>1</td><td class="upprepad">Anna Berg</td></tr>
-  <tr><td>1002</td><td>Ståplats</td><td>4</td><td>Omar Ali</td></tr>
-</table></div>
-<p><b>Bryter mot 2NF.</b> Nyckeln är <b>(BokningNr, Biljettyp)</b>, men <code>Kundnamn</code> beror bara på <code>BokningNr</code> – därför står Anna två gånger. Lösning: kunden kopplas till bokningen, inte till varje bokningsrad.</p>
-</details>
-
-<details><summary>Exempel 2 som inte är normaliserat – klicka för att visa</summary>
-<div class="scroll"><table>
-  <tr><th>KonsertId (<span class="pk">PK</span>)</th><th>Artist</th><th>Datum</th><th>Arena</th><th>Stad</th></tr>
-  <tr><td>1</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td></tr>
-  <tr><td>2</td><td>Ghost</td><td>2027-03-20</td><td>Scandinavium</td><td>Göteborg</td></tr>
-  <tr><td>3</td><td>Ghost</td><td>2027-03-22</td><td class="upprepad">Avicii Arena</td><td class="upprepad">Stockholm</td></tr>
-  <tr><td>4</td><td>First Aid Kit</td><td>2027-05-08</td><td class="upprepad">Avicii Arena</td><td class="upprepad">Stockholm</td></tr>
-</table></div>
-<p><b>Bryter mot 3NF.</b> <code>Stad</code> beror på <code>Arena</code>, inte på konserten: <code>KonsertId → Arena → Stad</code>. Byter någon stavning på arenan måste flera rader ändras. Lösning: en tabell <code>Arena(ArenaId, Namn, Stad)</code> och en <code>ArenaId</code> i <code>Konsert</code>. Samma sak med artisten – Ghost står två gånger, så även <code>Artist</code> blir en egen tabell.</p>
-</details>
-
-<details><summary>Facit: ER-diagram – klicka för att visa</summary>
-<figure class="shot"><img src="db-konsert-facit-er.svg" alt="Facit: ER-diagram med tabellerna Kund, Bokning, Bokningsrad, Biljettyp, Konsert, Artist och Arena" loading="lazy"></figure>
-<div class="scroll"><table>
-  <tr><th>Tabell</th><th>Varför en egen tabell?</th></tr>
-  <tr><td><code>Kund</code></td><td>Namn, e-post och telefon handlar om kunden. <code>Kontakt</code> delas i två kolumner (1NF). E-posten är <code>UNIQUE</code>.</td></tr>
-  <tr><td><code>Bokning</code></td><td>Datum och kund beror bara på bokningsnumret (2NF).</td></tr>
-  <tr><td><code>Bokningsrad</code></td><td>Antal beror på både bokning och biljettyp – nyckeln är de två tillsammans.</td></tr>
-  <tr><td><code>Biljettyp</code></td><td>Priset beror på konserten och typen av biljett, inte på bokningen.</td></tr>
-  <tr><td><code>Konsert</code></td><td>En artist på en arena ett visst datum.</td></tr>
-  <tr><td><code>Artist</code> och <code>Arena</code></td><td>Artistens namn och arenans stad ska stå på ett ställe (3NF).</td></tr>
-</table></div>
-<p>Det finns fler rimliga lösningar – till exempel en egen tabell för städer. Det viktiga är att ni kan motivera era val.</p>
-</details>
-
-<h2 id="del22">22. Övningar i Chinook: CRUD och JOIN</h2>
-<p>Klara med gruppövningen? Fortsätt i Chinook. Använd den säkra rutinen från avsnitt 19 för alla <code>UPDATE</code> och <code>DELETE</code>.</p>
+<h2 id="del21">21. Övningar i Chinook: CRUD och JOIN</h2>
+<p>Öva på CRUD och JOIN i Chinook. Använd den säkra rutinen från avsnitt 19 för alla <code>UPDATE</code> och <code>DELETE</code>.</p>
 <div class="tva-kol" style="align-items:start">
 <div>
 <p class="etikett">CRUD</p>
@@ -909,7 +802,7 @@ VALUES (    ,     ,     );</code></pre>
 <p>1 <code>INSERT</code> – <code>Email</code> och namnen är <code>NOT NULL</code> · 3 <code>UPDATE … SET City = …, Country = …</code> · 4 <code>UPDATE</code> med <code>WHERE GenreId = 26</code> · 6 läs felmeddelandet: vilken constraint stoppar dig? · 7 <code>ALTER TABLE … ADD CONSTRAINT … UNIQUE</code> · 8 <code>CHECK (Quantity &gt; 0)</code> · 9 samma som Iron Maiden-exemplet · 10 <code>Track</code> + <code>Genre</code>, se upp för <code>Name</code> · 11 <code>Customer</code> + <code>Invoice</code>, 7 rader · 12 <code>InvoiceLine</code> + <code>Track</code> + <code>Album</code> + <code>Artist</code>, 4 rader</p>
 </details>
 
-<h2 id="del23">23. Sammanfattning och inför onsdag</h2>
+<h2 id="del22">22. Sammanfattning och inför onsdag</h2>
 <ul>
   <li><b>Normalisering</b> betyder att varje uppgift sparas på ett ställe. Det tar bort uppdaterings-, insättnings- och borttagningsanomalier.</li>
   <li><b>Funktionellt beroende</b> A → B: om du vet A vet du B.</li>
@@ -922,11 +815,11 @@ VALUES (    ,     ,     );</code></pre>
 <p><b>Reflektion – skriv i chatten:</b></p>
 <ol>
   <li>Förklara med egna ord skillnaden mellan 2NF och 3NF.</li>
-  <li>Vilket val i gruppövningen var svårast att motivera?</li>
+  <li>Vilken av normalformerna var svårast att förstå?</li>
   <li>Varför ska man köra en <code>SELECT</code> innan en <code>UPDATE</code>?</li>
   <li>En fråga du vill ha svar på på onsdag med Christoffer.</li>
 </ol>
-<p class="box"><b>På onsdag</b> (på plats, Christoffer): SQL CRUD och JOIN – <code>UPDATE</code>, <code>DELETE</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>GROUP BY</code> och <code>HAVING</code>. Ta med din normaliserade konsertdatabas – den blir bra att öva på.</p>
+<p class="box"><b>På onsdag</b> (på plats, Christoffer): SQL CRUD och JOIN – <code>UPDATE</code>, <code>DELETE</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>GROUP BY</code> och <code>HAVING</code>.</p>
 
 </main>
 <script type="module">
