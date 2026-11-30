@@ -21,6 +21,8 @@
   .nf h3 { margin: 0 0 6px; }
   .nf p { margin: 6px 0 0; }
   @media (max-width: 760px) { .nf { grid-template-columns: 1fr; } }
+  .video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 12px 0 6px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .citat { text-align: center; font-size: 1.2rem; font-style: italic; }
 </style>
 </head>
@@ -59,6 +61,7 @@
   <li><a href="#del20">JOIN – normaliseringen baklänges</a></li>
   <li><a href="#del21">Övningar i Chinook: CRUD och JOIN</a></li>
   <li><a href="#del22">Sammanfattning och inför onsdag</a></li>
+  <li><a href="#del23">Videor om normalisering</a></li>
 </ol>
 <p><a href="databaser-normalisering-presentation.html">Presentationen</a> har samma innehåll som den här sidan.</p>
 </div>
@@ -820,6 +823,14 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
   <li>En fråga du vill ha svar på på onsdag med Christoffer.</li>
 </ol>
 <p class="box"><b>På onsdag</b> (på plats, Christoffer): SQL CRUD och JOIN – <code>UPDATE</code>, <code>DELETE</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>GROUP BY</code> och <code>HAVING</code>.</p>
+
+<h2 id="del23">23. Videor om normalisering</h2>
+<h3>Andra normalformen (2NF)</h3>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/R7UblSu4744" title="YouTube: Second Normal Form (2NF) | Database Normalization | DBMS – Studytonight with Abhishek" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p><a href="https://www.youtube.com/watch?v=R7UblSu4744" target="_blank" rel="noopener">Öppna videon på YouTube ↗</a></p>
+<h3>1NF, 2NF och 3NF</h3>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/FzVCGou8SMA" title="YouTube: Learn Database Normalization Fast | 1NF, 2NF, 3NF Explained Simply – DbSchema" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p><a href="https://www.youtube.com/watch?v=FzVCGou8SMA" target="_blank" rel="noopener">Öppna videon på YouTube ↗</a></p>
 
 </main>
 <script type="module">
