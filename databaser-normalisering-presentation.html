@@ -96,6 +96,9 @@
 
   .fraga { font-size: clamp(1.05rem, 2.4vw, 1.3rem); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; margin: 0 0 16px; }
 
+  /* Bild som behöver mer bredd än resten, t.ex. två kodrutor bredvid varandra */
+  .slide.bredare { width: min(96vw, 1240px); margin-inline: calc((100% - min(96vw, 1240px)) / 2); }
+
   .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 24px; }
   .controls button { font: inherit; font-weight: 600; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; cursor: pointer; }
   .controls button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
@@ -912,7 +915,7 @@ VALUES (1, 1), (1, 2), (1, 3),    -- For Those About To Rock
 <p class="box">Nästan varje program är CRUD i grunden – webbshop, bokningssystem, att-göra-lista. <code>INSERT</code> och <code>SELECT</code> kan ni. Idag: <code>UPDATE</code> och <code>DELETE</code>. Onsdag: fördjupning med Christoffer. Vecka 4: samma sak från C# med EF Core.</p>
 </section>
 
-<section class="slide">
+<section class="slide bredare">
   <h2>Hela CRUD för genren Svensk pop</h2>
 <div class="tva-kol">
 <pre><code class="sql nohighlight">-- C
@@ -935,7 +938,7 @@ var svenskPop = new Genre { GenreId = 26, Name = "Svensk pop" };
 genres.Add(svenskPop);
 
 // R
-var g = genres.Where(g =&gt; g.GenreId == 26);
+var hittad = genres.Where(g =&gt; g.GenreId == 26);
 
 // U
 svenskPop.Name = "Svenskpop";
