@@ -719,18 +719,7 @@ ORDER BY Album.Title;
   <tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
 </table></div>
 <p>Sedan körs <code>WHERE</code>, <code>SELECT</code> och <code>ORDER BY</code> på den hopsatta tabellen – precis som vanligt.</p>
-<div class="tva-kol">
-<div>
-<p><b>I C#</b> följer du referensen direkt: <code class="cs">album.Artist.Name</code>. Har du bara id:n, som i databasen, finns <code>Join</code> i LINQ:</p>
-</div>
-<pre><code>var svar = albums
-    .Join(artists,
-          al =&gt; al.ArtistId,      // FK
-          ar =&gt; ar.ArtistId,      // PK
-          (al, ar) =&gt; new { al.Title, Artist = ar.Name })
-    .Where(x =&gt; x.Artist == "Iron Maiden")
-    .OrderBy(x =&gt; x.Title);</code></pre>
-</div>
+<p><b>I C#</b> följer du referensen direkt: <code class="cs">album.Artist.Name</code>. Databasen har bara <code>ArtistId</code> – därför behövs <code>JOIN</code>. Vecka 4 gör EF Core det åt dig.</p>
 
 <h3>Alias och tvetydiga kolumner</h3>
 <p>Både <code>Track</code> och <code>Genre</code> har en kolumn som heter <code>Name</code>. Då måste du säga vilken du menar:</p>
