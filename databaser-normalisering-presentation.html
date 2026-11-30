@@ -421,7 +421,21 @@ VALUES (26, N'Svensk pop');</code></pre>
 </section>
 
 <section class="slide">
-  <h2>Problem 1: ändra</h2>
+  <h2>Anomali</h2>
+<p class="big"><b>Anomali</b> = ett fel som uppstår när vi ändrar, lägger till eller tar bort data.</p>
+<div class="scroll"><table>
+  <tr><th>Ordet</th><td>Från grekiskans <i>anomalia</i> – "ojämnhet". En anomali är något som avviker, något som inte stämmer.</td></tr>
+  <tr><th>Orsak</th><td>Redundans: samma uppgift finns på flera ställen.</td></tr>
+</table></div>
+<div class="nf">
+  <div><h3>Uppdatering</h3><p>Ändrar vi på ett ställe men inte på ett annat blir datan motsägelsefull.</p></div>
+  <div><h3>Insättning</h3><p>Vi kan inte spara en uppgift utan att hitta på en annan.</p></div>
+  <div><h3>Borttagning</h3><p>Tar vi bort en sak försvinner en annan av misstag.</p></div>
+</div>
+</section>
+
+<section class="slide">
+  <h2>Uppdateringsanomali: ändra</h2>
 <p>AC/DC ska stavas om. Då måste <b>alla</b> deras album ändras. Missar man ett:</p>
 <div class="scroll"><table>
   <tr><th>AlbumId</th><th>Title</th><th>Artist</th></tr>
@@ -432,14 +446,14 @@ VALUES (26, N'Svensk pop');</code></pre>
 </section>
 
 <section class="slide">
-  <h2>Problem 2: lägga till</h2>
+  <h2>Insättningsanomali: lägga till</h2>
 <p class="big">En ny artist som inte har något album än.</p>
 <p class="big">Var ska namnet stå?</p>
 <p class="box">Det går inte – det finns ingen albumrad att skriva det på. I riktiga Chinook finns 71 artister utan album.</p>
 </section>
 
 <section class="slide">
-  <h2>Problem 3: ta bort</h2>
+  <h2>Borttagningsanomali: ta bort</h2>
 <p class="big">Vi tar bort albumet <i>Big Ones</i>.</p>
 <p class="big">Då försvinner också <b>Aerosmith</b>.</p>
 <p class="box">Det var Aerosmiths enda album. Nu finns artisten inte någonstans i databasen.</p>
