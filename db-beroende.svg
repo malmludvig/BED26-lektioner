@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <title>Funktionellt beroende: ArtistId 1 bestämmer namnet AC/DC och GenreId 3 bestämmer namnet Metal. Artisten Ozzy Osbourne bestämmer inte vilken låt det är – han har många låtar.</title>
+  <defs>
+    <marker id="pil-ber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803d"/>
+    </marker>
+    <marker id="pil-ber-fel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect width="880" height="330" fill="#fffdf8"/>
+
+  <text x="170" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#5b6474">Om du vet …</text>
+  <text x="700" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#5b6474">… så vet du</text>
+
+  <g font-size="18" font-family="Consolas, Menlo, monospace">
+    <!-- Rad 1 -->
+    <rect x="40" y="56" width="260" height="58" rx="10" fill="#1c2433"/>
+    <text x="170" y="92" text-anchor="middle" fill="#ece8df">ArtistId = 1</text>
+    <path d="M308 85 L560 85" stroke="#15803d" stroke-width="4" marker-end="url(#pil-ber)"/>
+    <rect x="570" y="56" width="260" height="58" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+    <text x="700" y="92" text-anchor="middle" fill="#1c2433">Name = AC/DC</text>
+
+    <!-- Rad 2 -->
+    <rect x="40" y="140" width="260" height="58" rx="10" fill="#1c2433"/>
+    <text x="170" y="176" text-anchor="middle" fill="#ece8df">GenreId = 3</text>
+    <path d="M308 169 L560 169" stroke="#15803d" stroke-width="4" marker-end="url(#pil-ber)"/>
+    <rect x="570" y="140" width="260" height="58" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+    <text x="700" y="176" text-anchor="middle" fill="#1c2433">Name = Metal</text>
+
+    <!-- Rad 3: inte beroende -->
+    <rect x="40" y="232" width="260" height="58" rx="10" fill="#ffffff" stroke="#ddd6c8" stroke-width="2"/>
+    <text x="170" y="268" text-anchor="middle" fill="#1c2433">Artist = Ozzy</text>
+    <path d="M308 261 L560 261" stroke="#b91c1c" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#pil-ber-fel)"/>
+    <rect x="570" y="232" width="260" height="58" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+    <text x="700" y="268" text-anchor="middle" fill="#1c2433">Vilken låt?</text>
+  </g>
+
+  <g font-size="15" font-weight="700">
+    <text x="434" y="76" text-anchor="middle" fill="#15803d">bestämmer</text>
+    <text x="434" y="160" text-anchor="middle" fill="#15803d">bestämmer</text>
+    <text x="434" y="252" text-anchor="middle" fill="#b91c1c">bestämmer inte</text>
+  </g>
+  <text x="440" y="322" text-anchor="middle" font-size="15" fill="#5b6474">Skrivs <tspan font-family="Consolas, Menlo, monospace" fill="#1c2433">ArtistId → Name</tspan> och läses "ArtistId bestämmer Name".</text>
+</svg>
