@@ -7,7 +7,7 @@
 <title>Normalisering och CRUD</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  /* Breda tabeller, t.ex. konsertbokningarna i parövningen */
+  /* Breda tabeller, t.ex. konsertbokningarna i gruppövningen */
   .bred table { font-size: .82rem; }
   .bred th, .bred td { padding: 4px 6px; white-space: nowrap; }
   .upprepad { background: #fde68a; color: #1c2433; }
@@ -57,7 +57,7 @@
   <li><a href="#del18">DELETE</a></li>
   <li><a href="#del19">Säker rutin för UPDATE och DELETE</a></li>
   <li><a href="#del20">JOIN – normaliseringen baklänges</a></li>
-  <li><a href="#del21">Parövning: normalisera konsertbokningar</a></li>
+  <li><a href="#del21">Gruppövning: normalisera konsertbokningar</a></li>
   <li><a href="#del22">Övningar i Chinook: CRUD och JOIN</a></li>
   <li><a href="#del23">Sammanfattning och inför onsdag</a></li>
 </ol>
@@ -73,7 +73,7 @@
   <tr><td>Constraints: <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>DEFAULT</code></td><td>Gemensam kodning</td></tr>
   <tr><td>CRUD: <code>UPDATE</code> och <code>DELETE</code> – på ett säkert sätt</td><td>Gemensam kodning</td></tr>
   <tr><td><code>JOIN</code> – normaliseringen baklänges</td><td>Gemensam kodning</td></tr>
-  <tr><td>Parövning: normalisera konsertbokningar</td><td>Breakout rooms i par</td></tr>
+  <tr><td>Gruppövning: normalisera konsertbokningar</td><td>Breakout rooms, fyra per grupp</td></tr>
   <tr><td>Reflektion och frågor inför onsdag</td><td>Alla</td></tr>
 </table></div>
 <p>Efter den här veckan ska du kunna:</p>
@@ -438,7 +438,7 @@ erDiagram
         string Name
     }
 </pre>
-<p><b>Så normaliserar du – använd det i parövningen:</b></p>
+<p><b>Så normaliserar du – använd det i gruppövningen:</b></p>
 <ol>
   <li>Hitta det som gör varje rad unik – <b>primärnyckeln</b>.</li>
   <li><b>1NF:</b> en lista i en cell → flera rader.</li>
@@ -760,8 +760,19 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
 </table></div>
 <p class="box"><b>Spara normaliserat – läs med JOIN.</b> Varje uppgift ligger på ett ställe och kan inte bli motsägelsefull, men du kan alltid sätta ihop den när du behöver den. Tips: börja med <code>FROM</code> och lägg till en <code>JOIN</code> i taget. Följ kråkfötterna i ER-diagrammet – varje linje blir ett <code>ON</code>.</p>
 
-<h2 id="del21">21. Parövning: normalisera konsertbokningar</h2>
-<p>En konsertarrangör har skött alla bokningar i ett Excel-ark. Nu ska det bli en databas. Arbeta i par i breakout rooms.</p>
+<h2 id="del21">21. Gruppövning: normalisera konsertbokningar</h2>
+<p>Arbeta i grupper om <b>fyra</b> i breakout rooms. <b>En person delar skärm</b> och skriver – de andra tre tänker högt, föreslår och kontrollerar. Byt gärna vem som skriver mellan uppgifterna.</p>
+<p class="box"><b>Påminnelse:</b> det här var onsdagens gruppövning. Klistra in länk till övning här: </p>
+
+<p class="etikett">Kort repetition: de tre reglerna</p>
+<div class="scroll"><table>
+  <tr><th>Regel</th><th>Betyder</th><th>Fråga er</th></tr>
+  <tr><td><b>1NF</b></td><td>Ett värde per cell</td><td>Finns det en lista eller två uppgifter i samma cell?</td></tr>
+  <tr><td><b>2NF</b></td><td>Allt beror på <b>hela</b> nyckeln</td><td>Om nyckeln har två kolumner: beror kolumnen bara på den ena?</td></tr>
+  <tr><td><b>3NF</b></td><td>Allt beror <b>bara</b> på nyckeln</td><td>Beror kolumnen egentligen på en annan kolumn som inte är nyckeln?</td></tr>
+</table></div>
+
+<p>En konsertarrangör har skött alla bokningar i ett Excel-ark. Nu ska det bli en databas.</p>
 <div class="scroll bred"><table>
   <tr><th>BokningNr</th><th>Bokningsdatum</th><th>Kund</th><th>Kontakt</th><th>Artist</th><th>Konsertdatum</th><th>Arena</th><th>Stad</th><th>Biljettyp</th><th>Pris</th><th>Antal</th></tr>
   <tr><td>1001</td><td>2026-10-02</td><td>Anna Berg</td><td>anna.berg@mail.se, 070-111 22 33</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td><td>Ståplats</td><td>895</td><td>2</td></tr>
@@ -771,18 +782,44 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
   <tr><td>1004</td><td>2026-10-07</td><td>Lisa Ek</td><td>lisa.ek@mail.se</td><td>Ghost</td><td>2027-03-22</td><td>Avicii Arena</td><td>Stockholm</td><td>Ståplats</td><td>790</td><td>1</td></tr>
   <tr><td>1005</td><td>2026-10-09</td><td>Omar Ali</td><td>omar.ali@mail.se, 073-444 55 66</td><td>First Aid Kit</td><td>2027-05-08</td><td>Avicii Arena</td><td>Stockholm</td><td>Sittplats</td><td>850</td><td>2</td></tr>
 </table></div>
+
 <p><b>Uppgifter:</b></p>
 <ol>
-  <li><b>Hitta problemen.</b> Ge ett exempel på en uppdaterings-, en insättnings- och en borttagningsanomali i tabellen. Hittar ni en motsägelse i datan?</li>
+  <li><b>Hitta problemen.</b> Var finns redundans? Ge ett exempel på varje anomali. Finns det en motsägelse i datan?</li>
   <li><b>Primärnyckel.</b> Vad gör varje rad unik?</li>
-  <li><b>1NF.</b> Vilken kolumn bryter mot 1NF? Åtgärda det.</li>
-  <li><b>Beroenden.</b> Skriv ner de funktionella beroendena: <i>vad bestämmer vad?</i></li>
-  <li><b>2NF och 3NF.</b> Dela upp tabellen. Motivera varje uppdelning med ett beroende.</li>
-  <li><b>ER-diagram.</b> Rita det i <a href="https://app.diagrams.net/" target="_blank" rel="noopener">Draw.io</a> med PK, FK och kråkfötter.</li>
-  <li><b>CREATE TABLE.</b> Skapa databasen <code>Konsert</code> med alla tabeller. Använd minst en <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> och <code>DEFAULT</code> – och ge dem namn.</li>
-  <li><b>CRUD.</b> Lägg in datan med <code>INSERT</code>. Anna har bara en e-post, <i>anna.berg@mail.se</i> – rätta det. Hur många rader ändrades? Lisa avbokar – ta bort hennes bokning. Visa till sist alla bokningar med kundnamn, artist och arena med <code>JOIN</code>.</li>
+  <li><b>Normalisera till 3NF.</b> Gå igenom 1NF, 2NF och 3NF och dela upp tabellen. Motivera varje uppdelning med ett beroende.</li>
+  <li><b>Skapa tabellerna</b> i SSMS med mallarna nedan. Använd minst en <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> och <code>DEFAULT</code>.</li>
+  <li><b>CRUD.</b> Lägg in datan med <code>INSERT</code>. Anna har bara en e-post, <i>anna.berg@mail.se</i> – rätta det med <code>UPDATE</code>. Lisa avbokar – ta bort hennes bokning med <code>DELETE</code>. Visa alla bokningar med kundnamn, artist och arena med <code>JOIN</code>.</li>
+  <li><b>ER-diagram.</b> Ni behöver <b>inte</b> rita ett eget ER-diagram – låt SSMS rita det åt er (se stegen nedan).</li>
 </ol>
-<p class="box">Efter övningen visar några par sitt ER-diagram och motiverar ett av sina val. Det finns flera rimliga lösningar – det viktiga är att ni kan förklara varför.</p>
+
+<p class="etikett">SQL-mallar – kom igång snabbt</p>
+<pre><code class="sql nohighlight">-- 1. Skapa databasen och börja använda den
+CREATE DATABASE Konsert;
+GO
+USE Konsert;
+GO
+
+-- 2. Skapa en tabell – fyll i kolumnerna
+CREATE TABLE Kund (
+
+);
+
+-- 3. Lägg in data – fyll i värdena
+INSERT INTO Kund (Namn, Email, Telefon)
+VALUES (    ,     ,     );</code></pre>
+<p>Upprepa steg 2 och 3 för varje tabell. Skapa tabellerna på <b>en</b>-sidan först (t.ex. <code>Kund</code> före <code>Bokning</code>), annars finns det inget för främmande nyckeln att peka på.</p>
+
+<p class="etikett">ER-diagram i SSMS – snabba steg</p>
+<ol>
+  <li>I <b>Object Explorer</b>: expandera databasen <code>Konsert</code>.</li>
+  <li>Högerklicka på <b>Database Diagrams</b> → <b>New Database Diagram</b>.</li>
+  <li>Frågar SSMS om att skapa stödobjekt för diagram – välj <b>Yes</b>.</li>
+  <li>Markera alla tabeller → <b>Add</b> → <b>Close</b>.</li>
+  <li>Dra tabellerna så att linjerna syns. Spara med <b>Ctrl+S</b>.</li>
+</ol>
+<p class="box">Får ni felet <i>"does not have a valid owner"</i>? Kör <code>ALTER AUTHORIZATION ON DATABASE::Konsert TO sa;</code> och försök igen. Syns inte tabellerna – högerklicka på <b>Tables</b> och välj <b>Refresh</b>.</p>
+
 <details><summary>Fastnat? Tips</summary>
 <ul>
   <li><code>Kontakt</code> innehåller två uppgifter i en cell.</li>
@@ -794,8 +831,43 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
 </ul>
 </details>
 
+<details><summary>Exempel 1 som inte är normaliserat – klicka för att visa</summary>
+<div class="scroll"><table>
+  <tr><th>BokningNr (<span class="pk">PK</span>)</th><th>Biljettyp (<span class="pk">PK</span>)</th><th>Antal</th><th>Kundnamn</th></tr>
+  <tr><td>1001</td><td>Ståplats</td><td>2</td><td class="upprepad">Anna Berg</td></tr>
+  <tr><td>1001</td><td>Sittplats</td><td>1</td><td class="upprepad">Anna Berg</td></tr>
+  <tr><td>1002</td><td>Ståplats</td><td>4</td><td>Omar Ali</td></tr>
+</table></div>
+<p><b>Bryter mot 2NF.</b> Nyckeln är <b>(BokningNr, Biljettyp)</b>, men <code>Kundnamn</code> beror bara på <code>BokningNr</code> – därför står Anna två gånger. Lösning: kunden kopplas till bokningen, inte till varje bokningsrad.</p>
+</details>
+
+<details><summary>Exempel 2 som inte är normaliserat – klicka för att visa</summary>
+<div class="scroll"><table>
+  <tr><th>KonsertId (<span class="pk">PK</span>)</th><th>Artist</th><th>Datum</th><th>Arena</th><th>Stad</th></tr>
+  <tr><td>1</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td></tr>
+  <tr><td>2</td><td>Ghost</td><td>2027-03-20</td><td>Scandinavium</td><td>Göteborg</td></tr>
+  <tr><td>3</td><td>Ghost</td><td>2027-03-22</td><td class="upprepad">Avicii Arena</td><td class="upprepad">Stockholm</td></tr>
+  <tr><td>4</td><td>First Aid Kit</td><td>2027-05-08</td><td class="upprepad">Avicii Arena</td><td class="upprepad">Stockholm</td></tr>
+</table></div>
+<p><b>Bryter mot 3NF.</b> <code>Stad</code> beror på <code>Arena</code>, inte på konserten: <code>KonsertId → Arena → Stad</code>. Byter någon stavning på arenan måste flera rader ändras. Lösning: en tabell <code>Arena(ArenaId, Namn, Stad)</code> och en <code>ArenaId</code> i <code>Konsert</code>. Samma sak med artisten – Ghost står två gånger, så även <code>Artist</code> blir en egen tabell.</p>
+</details>
+
+<details><summary>Facit: ER-diagram – klicka för att visa</summary>
+<figure class="shot"><img src="db-konsert-facit-er.svg" alt="Facit: ER-diagram med tabellerna Kund, Bokning, Bokningsrad, Biljettyp, Konsert, Artist och Arena" loading="lazy"></figure>
+<div class="scroll"><table>
+  <tr><th>Tabell</th><th>Varför en egen tabell?</th></tr>
+  <tr><td><code>Kund</code></td><td>Namn, e-post och telefon handlar om kunden. <code>Kontakt</code> delas i två kolumner (1NF). E-posten är <code>UNIQUE</code>.</td></tr>
+  <tr><td><code>Bokning</code></td><td>Datum och kund beror bara på bokningsnumret (2NF).</td></tr>
+  <tr><td><code>Bokningsrad</code></td><td>Antal beror på både bokning och biljettyp – nyckeln är de två tillsammans.</td></tr>
+  <tr><td><code>Biljettyp</code></td><td>Priset beror på konserten och typen av biljett, inte på bokningen.</td></tr>
+  <tr><td><code>Konsert</code></td><td>En artist på en arena ett visst datum.</td></tr>
+  <tr><td><code>Artist</code> och <code>Arena</code></td><td>Artistens namn och arenans stad ska stå på ett ställe (3NF).</td></tr>
+</table></div>
+<p>Det finns fler rimliga lösningar – till exempel en egen tabell för städer. Det viktiga är att ni kan motivera era val.</p>
+</details>
+
 <h2 id="del22">22. Övningar i Chinook: CRUD och JOIN</h2>
-<p>Klara med parövningen? Fortsätt i Chinook. Använd den säkra rutinen från avsnitt 19 för alla <code>UPDATE</code> och <code>DELETE</code>.</p>
+<p>Klara med gruppövningen? Fortsätt i Chinook. Använd den säkra rutinen från avsnitt 19 för alla <code>UPDATE</code> och <code>DELETE</code>.</p>
 <div class="tva-kol" style="align-items:start">
 <div>
 <p class="etikett">CRUD</p>
@@ -837,7 +909,7 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
 <p><b>Reflektion – skriv i chatten:</b></p>
 <ol>
   <li>Förklara med egna ord skillnaden mellan 2NF och 3NF.</li>
-  <li>Vilket val i parövningen var svårast att motivera?</li>
+  <li>Vilket val i gruppövningen var svårast att motivera?</li>
   <li>Varför ska man köra en <code>SELECT</code> innan en <code>UPDATE</code>?</li>
   <li>En fråga du vill ha svar på på onsdag med Christoffer.</li>
 </ol>
