@@ -1071,24 +1071,9 @@ ORDER BY Album.Title;
 
 <section class="slide">
   <h2>JOIN i C#</h2>
-<div class="tva-kol">
-<div>
-<p class="etikett">Med referens: följ den direkt</p>
 <pre><code>album.Artist.Name   // "Iron Maiden"</code></pre>
-<p>Det är just det databasen inte kan spara – den har bara <code>ArtistId</code>. Därför <code>JOIN</code>.</p>
-</div>
-<div>
-<p class="etikett">Med id: LINQ Join</p>
-<pre><code>var svar = albums
-    .Join(artists,
-          al =&gt; al.ArtistId,   // FK
-          ar =&gt; ar.ArtistId,   // PK
-          (al, ar) =&gt; new { al.Title, Artist = ar.Name })
-    .Where(x =&gt; x.Artist == "Iron Maiden")
-    .OrderBy(x =&gt; x.Title);</code></pre>
-</div>
-</div>
-<p class="box">Vecka 4 med EF Core får du båda: du skriver <code class="cs">album.Artist.Name</code> i C#, och EF Core gör en <code>JOIN</code> åt dig.</p>
+<p>I C# följer du referensen direkt. Databasen har bara <code>ArtistId</code> – därför behövs <code>JOIN</code>.</p>
+<p class="box">Vecka 4 med EF Core skriver du <code class="cs">album.Artist.Name</code> i C#, och EF Core gör en <code>JOIN</code> åt dig.</p>
 </section>
 
 <section class="slide">
