@@ -292,6 +292,16 @@ album4.Artist = acdc;</code></pre>
 <p>Med funktionella beroenden kan man avgöra var en kolumn hör hemma: i den tabell vars nyckel bestämmer den.</p>
 
 <h2 id="del6">6. Tre regler: 1NF, 2NF och 3NF</h2>
+<p class="etikett">Först ett begrepp: composite key</p>
+<p>En <b>composite key</b> (sammansatt nyckel) är en primärnyckel som består av <b>två</b> kolumner. Ingen av kolumnerna är unik ensam, men tillsammans är de unika.</p>
+<p>I Chinook finns det i <b>många till många</b>-relationen mellan spellistor och låtar: en spellista har många låtar, och en låt finns i många spellistor – <i>Smells Like Teen Spirit</i> finns i fyra. Det löses med kopplingstabellen <code>PlaylistTrack</code>:</p>
+<div class="scroll"><table>
+  <tr><th>PlaylistId (<span class="pk">PK</span>)</th><th>TrackId (<span class="pk">PK</span>)</th></tr>
+  <tr><td>16</td><td>2003</td></tr>
+  <tr><td>5</td><td>2003</td></tr>
+  <tr><td>16</td><td>2004</td></tr>
+</table></div>
+<p class="box">16 finns flera gånger och 2003 finns flera gånger – men paret <b>(16, 2003)</b> finns bara en gång. Nyckeln är <b>(PlaylistId, TrackId)</b>. En många till många-relation ger alltid en kopplingstabell med en composite key.</p>
 <div class="nf">
   <div><h3>1NF</h3><p>Ett värde per cell.</p></div>
   <div><h3>2NF</h3><p>Allt beror på <b>hela</b> nyckeln. Gäller bara tabeller med en <b>composite key</b>.</p></div>
