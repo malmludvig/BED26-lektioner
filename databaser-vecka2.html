@@ -470,6 +470,7 @@ erDiagram
   <tr><td><b><code>CHECK</code></b></td><td>Värdet måste uppfylla ett villkor</td><td><code class="cs">if (antal &lt;= 0) throw new ArgumentException();</code></td></tr>
   <tr><td><b><code>DEFAULT</code></b></td><td>Värde som används om inget anges</td><td>Startvärde: <code class="cs">public int Quantity { get; set; } = 1;</code></td></tr>
 </table></div>
+<figure class="shot"><img src="db-constraints-dorrvakt.svg" alt="Tre rader ska in i databasen. Dörrvakten Constraints släpper in raden med Quantity 2, men stoppar raden med Quantity 0 (CHECK) och raden där Email är NULL (NOT NULL)" loading="lazy"><figcaption>Constraints är databasens dörrvakt: rader som följer reglerna släpps in, rader som bryter mot dem stoppas.</figcaption></figure>
 <p>PK och FK kan ni sedan förra veckan. Nu tittar vi på de fyra andra – med Chinook.</p>
 
 <h3>NOT NULL – måste ha ett värde</h3>
