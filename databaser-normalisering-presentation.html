@@ -1165,18 +1165,13 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
 </section>
 
 <section class="slide">
-  <h2>Så jobbar ni</h2>
+  <h2>Gruppövning: så jobbar ni</h2>
 <ul>
-  <li>Grupper om <b>fyra</b> i breakout rooms.</li>
-  <li><b>En person delar skärm</b> och skriver.</li>
-  <li>De andra tre tänker högt, föreslår och kontrollerar.</li>
-  <li>Byt gärna vem som skriver mellan uppgifterna.</li>
+  <li>Grupper om <b>fyra</b> i breakout rooms. <b>En person delar skärm</b> och skriver.</li>
+  <li>De andra tänker högt, föreslår och kontrollerar. Byt gärna vem som skriver.</li>
 </ul>
 <p class="box"><b>Påminnelse:</b> det här var onsdagens gruppövning. Klistra in länk till övning här: </p>
-</section>
-
-<section class="slide">
-  <h2>Repetition: de tre reglerna</h2>
+<p class="etikett">Repetition: de tre reglerna</p>
 <div class="scroll"><table>
   <tr><th>Regel</th><th>Betyder</th><th>Fråga er</th></tr>
   <tr><td><b>1NF</b></td><td>Ett värde per cell</td><td>Finns det en lista eller två uppgifter i samma cell?</td></tr>
@@ -1185,9 +1180,8 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
 </table></div>
 </section>
 
-<section class="slide">
-  <h2>Konsertbokningarna</h2>
-<p>En konsertarrangör har skött alla bokningar i Excel. Nu ska det bli en databas.</p>
+<section class="slide bredare">
+  <h2>Konsertbokningarna och uppgifterna</h2>
 <div class="scroll bred"><table>
   <tr><th>BokningNr</th><th>Bokningsdatum</th><th>Kund</th><th>Kontakt</th><th>Artist</th><th>Konsertdatum</th><th>Arena</th><th>Stad</th><th>Biljettyp</th><th>Pris</th><th>Antal</th></tr>
   <tr><td>1001</td><td>2026-10-02</td><td>Anna Berg</td><td>anna.berg@mail.se, 070-111 22 33</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td><td>Ståplats</td><td>895</td><td>2</td></tr>
@@ -1197,23 +1191,21 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
   <tr><td>1004</td><td>2026-10-07</td><td>Lisa Ek</td><td>lisa.ek@mail.se</td><td>Ghost</td><td>2027-03-22</td><td>Avicii Arena</td><td>Stockholm</td><td>Ståplats</td><td>790</td><td>1</td></tr>
   <tr><td>1005</td><td>2026-10-09</td><td>Omar Ali</td><td>omar.ali@mail.se, 073-444 55 66</td><td>First Aid Kit</td><td>2027-05-08</td><td>Avicii Arena</td><td>Stockholm</td><td>Sittplats</td><td>850</td><td>2</td></tr>
 </table></div>
-<p style="font-size:1rem;color:var(--muted)">Allt finns också på <a href="databaser-vecka2.html#del21">sidan</a>.</p>
-</section>
-
-<section class="slide">
-  <h2>Uppgifterna</h2>
-<ol>
+<ol style="font-size:1.05rem;margin-top:14px">
   <li><b>Hitta problemen.</b> Var finns redundans? Ett exempel på varje anomali.</li>
   <li><b>Primärnyckel.</b> Vad gör varje rad unik?</li>
   <li><b>Normalisera till 3NF.</b> Motivera varje uppdelning med ett beroende.</li>
   <li><b>Skapa tabellerna</b> med mallarna. Minst en <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> och <code>DEFAULT</code>.</li>
   <li><b>CRUD.</b> <code>INSERT</code> all data. Rätta Annas e-post till <i>anna.berg@mail.se</i>. Lisa avbokar. Visa alla bokningar med <code>JOIN</code>.</li>
 </ol>
-<p class="box">Ni behöver <b>inte</b> rita ett eget ER-diagram – låt SSMS rita det.</p>
+<p class="box" style="font-size:1.05rem">Ni behöver <b>inte</b> rita ett eget ER-diagram – låt SSMS rita det. Allt finns också på <a href="databaser-vecka2.html#del21">sidan</a>.</p>
 </section>
 
-<section class="slide">
-  <h2>SQL-mallar – kom igång snabbt</h2>
+<section class="slide bredare">
+  <h2>Kom igång: SQL-mallar och ER-diagram i SSMS</h2>
+<div class="tva-kol" style="align-items:start">
+<div>
+<p class="etikett">SQL-mallar</p>
 <pre><code class="sql nohighlight">-- 1. Skapa databasen och börja använda den
 CREATE DATABASE Konsert;
 GO
@@ -1228,49 +1220,52 @@ CREATE TABLE Kund (
 -- 3. Lägg in data – fyll i värdena
 INSERT INTO Kund (Namn, Email, Telefon)
 VALUES (    ,     ,     );</code></pre>
-<p class="box">Upprepa steg 2 och 3 för varje tabell. Skapa tabellerna på <b>en</b>-sidan först, t.ex. <code>Kund</code> före <code>Bokning</code>.</p>
-</section>
-
-<section class="slide">
-  <h2>ER-diagram i SSMS</h2>
-<ol>
+<p style="font-size:1rem">Upprepa steg 2 och 3 för varje tabell. Skapa <b>en</b>-sidan först, t.ex. <code>Kund</code> före <code>Bokning</code>.</p>
+</div>
+<div>
+<p class="etikett">ER-diagram i SSMS</p>
+<ol style="font-size:1.05rem;margin-top:0">
   <li><b>Object Explorer</b>: expandera databasen <code>Konsert</code>.</li>
   <li>Högerklicka på <b>Database Diagrams</b> → <b>New Database Diagram</b>.</li>
   <li>Frågar SSMS om stödobjekt – välj <b>Yes</b>.</li>
   <li>Markera alla tabeller → <b>Add</b> → <b>Close</b>.</li>
   <li>Dra tabellerna så att linjerna syns. Spara med <b>Ctrl+S</b>.</li>
 </ol>
-<p class="box">Felet <i>"does not have a valid owner"</i>? Kör <code>ALTER AUTHORIZATION ON DATABASE::Konsert TO sa;</code></p>
+<p class="box" style="font-size:1rem">Felet <i>"does not have a valid owner"</i>? Kör <code>ALTER AUTHORIZATION ON DATABASE::Konsert TO sa;</code></p>
+</div>
+</div>
 </section>
 
-<section class="slide">
-  <h2>Två exempel som inte är normaliserade</h2>
-<details class="tips"><summary>Exempel 1 – klicka för att visa</summary>
-<div class="scroll"><table>
+<section class="slide bredare">
+  <h2>Exempel och facit</h2>
+<div class="tva-kol" style="align-items:start">
+<div>
+<details class="tips"><summary>Exempel 1 som inte är normaliserat</summary>
+<div class="scroll"><table style="font-size:.9rem">
   <tr><th>BokningNr (<span class="pk">PK</span>)</th><th>Biljettyp (<span class="pk">PK</span>)</th><th>Antal</th><th>Kundnamn</th></tr>
   <tr><td>1001</td><td>Ståplats</td><td>2</td><td class="upprepad">Anna Berg</td></tr>
   <tr><td>1001</td><td>Sittplats</td><td>1</td><td class="upprepad">Anna Berg</td></tr>
   <tr><td>1002</td><td>Ståplats</td><td>4</td><td>Omar Ali</td></tr>
 </table></div>
-<p><b>Bryter mot 2NF.</b> <code>Kundnamn</code> beror bara på <code>BokningNr</code>, inte på hela nyckeln. Kunden hör till bokningen.</p>
+<p style="font-size:1rem"><b>Bryter mot 2NF.</b> <code>Kundnamn</code> beror bara på <code>BokningNr</code>, inte på hela nyckeln. Kunden hör till bokningen.</p>
 </details>
-<details class="tips"><summary>Exempel 2 – klicka för att visa</summary>
-<div class="scroll"><table>
+<details class="tips"><summary>Exempel 2 som inte är normaliserat</summary>
+<div class="scroll"><table style="font-size:.9rem">
   <tr><th>KonsertId (<span class="pk">PK</span>)</th><th>Artist</th><th>Arena</th><th>Stad</th></tr>
   <tr><td>2</td><td>Ghost</td><td>Scandinavium</td><td>Göteborg</td></tr>
   <tr><td>3</td><td>Ghost</td><td class="upprepad">Avicii Arena</td><td class="upprepad">Stockholm</td></tr>
   <tr><td>4</td><td>First Aid Kit</td><td class="upprepad">Avicii Arena</td><td class="upprepad">Stockholm</td></tr>
 </table></div>
-<p><b>Bryter mot 3NF.</b> <code>Stad</code> beror på <code>Arena</code>: <code>KonsertId → Arena → Stad</code>. Arena och artist blir egna tabeller.</p>
+<p style="font-size:1rem"><b>Bryter mot 3NF.</b> <code>Stad</code> beror på <code>Arena</code>: <code>KonsertId → Arena → Stad</code>. Arena och artist blir egna tabeller.</p>
 </details>
-</section>
-
-<section class="slide">
-  <h2>Facit: ER-diagram</h2>
-<details class="tips"><summary>Klicka för att visa facit</summary>
-<figure class="shot" style="margin:8px 0"><img src="db-konsert-facit-er.svg" alt="Facit: ER-diagram med tabellerna Kund, Bokning, Bokningsrad, Biljettyp, Konsert, Artist och Arena" style="max-height:52vh;width:auto;max-width:100%;margin:0 auto;background:#fffdf8"></figure>
+</div>
+<div>
+<details class="tips"><summary>Facit: ER-diagram</summary>
+<figure class="shot" style="margin:8px 0"><img src="db-konsert-facit-er.svg" alt="Facit: ER-diagram med tabellerna Kund, Bokning, Bokningsrad, Biljettyp, Konsert, Artist och Arena" style="background:#fffdf8"></figure>
 <p style="font-size:1rem">Sju tabeller. Det finns fler rimliga lösningar – det viktiga är att ni kan motivera era val.</p>
 </details>
+</div>
+</div>
 </section>
 
 <section class="slide">
