@@ -382,20 +382,13 @@ VALUES (26, N'Svensk pop');</code></pre>
 </section>
 
 <section class="slide">
-  <h2>Samma frågor i LINQ (1)</h2>
+  <h2>Samma frågor i LINQ</h2>
 <div class="scroll"><table>
   <tr><th></th><th>SQL</th><th>LINQ</th></tr>
   <tr><td>A3</td><td><code>WHERE Country = 'Sweden'</code></td><td><code class="cs">.Where(c =&gt; c.Country == "Sweden")</code></td></tr>
   <tr><td>A4</td><td><code>WHERE Company IS NULL</code></td><td><code class="cs">.Where(c =&gt; c.Company == null)</code></td></tr>
   <tr><td>A7</td><td><code>TOP 10</code></td><td><code class="cs">.Take(10)</code></td></tr>
   <tr><td>A7</td><td><code>ORDER BY Milliseconds DESC</code></td><td><code class="cs">.OrderByDescending(t =&gt; t.Milliseconds)</code></td></tr>
-</table></div>
-</section>
-
-<section class="slide">
-  <h2>Samma frågor i LINQ (2)</h2>
-<div class="scroll"><table>
-  <tr><th></th><th>SQL</th><th>LINQ</th></tr>
   <tr><td>A8</td><td><code>WHERE Name LIKE 'Love %'</code></td><td><code class="cs">.Where(t =&gt; t.Name.StartsWith("Love "))</code></td></tr>
   <tr><td>A11</td><td><code>SELECT DISTINCT Country</code></td><td><code class="cs">.Select(c =&gt; c.Country).Distinct()</code></td></tr>
   <tr><td>A13</td><td><code>INSERT INTO Genre …</code></td><td><code class="cs">genres.Add(new Genre { … })</code></td></tr>
