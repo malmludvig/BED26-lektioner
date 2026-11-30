@@ -550,6 +550,30 @@ album4.Artist = acdc;</code></pre>
 </section>
 
 <section class="slide">
+  <h2>Composite key – sammansatt nyckel</h2>
+<p class="big">En primärnyckel som består av <b>två</b> kolumner.</p>
+<p>Ingen av kolumnerna är unik ensam – men <b>tillsammans</b> är de unika.</p>
+<div class="tva-kol" style="align-items:start">
+<div>
+<p class="etikett">Många till många i Chinook</p>
+<ul style="margin-top:0">
+  <li>En spellista har <b>många</b> låtar.</li>
+  <li>En låt finns i <b>många</b> spellistor – <i>Smells Like Teen Spirit</i> finns i fyra.</li>
+  <li>Det löses med kopplingstabellen <code>PlaylistTrack</code>.</li>
+</ul>
+</div>
+<div class="scroll"><table>
+  <tr><th colspan="2">PlaylistTrack</th></tr>
+  <tr><th>PlaylistId (<span class="pk">PK</span>)</th><th>TrackId (<span class="pk">PK</span>)</th></tr>
+  <tr><td>16</td><td>2003</td></tr>
+  <tr><td>5</td><td>2003</td></tr>
+  <tr><td>16</td><td>2004</td></tr>
+</table></div>
+</div>
+<p class="box">16 finns flera gånger, 2003 finns flera gånger – men paret <b>(16, 2003)</b> finns bara en gång. Nyckeln är <b>(PlaylistId, TrackId)</b>. En många till många-relation ger alltid en kopplingstabell med en composite key.</p>
+</section>
+
+<section class="slide">
   <h2>Tre regler</h2>
 <div class="nf">
   <div><h3>1NF</h3><p>Ett värde per cell.</p></div>
