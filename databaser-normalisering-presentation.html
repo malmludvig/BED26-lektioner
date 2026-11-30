@@ -115,7 +115,7 @@
 <header class="sidhuvud">BED26 Lektionsmaterial</header>
 <nav class="kurser"><a href="databaser-vecka1.html" aria-current="true">Databaser</a><span aria-hidden="true">|</span><a href="vecka43.html">Objektorienterad programmering med C#</a></nav>
 <nav class="veckor"><a href="databaser-vecka1.html">Lektioner vecka 1</a><a href="databaser-vecka2.html" aria-current="true">Lektioner vecka 2</a></nav>
-<nav class="undermeny"><a href="databaser-normalisering-presentation.html" aria-current="page">Måndag: Presentation</a><a href="databaser-vecka2.html">Normalisering och CRUD</a><a href="databaser-gruppovning.html">Gruppövning</a></nav>
+<nav class="undermeny"><a href="databaser-normalisering-presentation.html" aria-current="page">Måndag: Presentation</a><a href="databaser-vecka2.html">Normalisering och CRUD</a></nav>
 <main id="show">
 
 <div class="slides">
@@ -142,7 +142,7 @@
   <li>Constraints</li>
   <li>CRUD: <code>UPDATE</code> och <code>DELETE</code></li>
   <li><code>JOIN</code></li>
-  <li>Gruppövning</li>
+  <li>Övningar i Chinook</li>
 </ol>
 </section>
 
@@ -1192,115 +1192,12 @@ WHERE i.InvoiceId IN (42, 65);</code></pre>
 
 <section class="slide sektion">
   <p class="nr">Del 7</p>
-  <h2>Gruppövning</h2>
-  <p class="lead">Normalisera konsertbokningar – fyra personer per breakout room</p>
+  <h2>Övningar</h2>
+  <p class="lead">CRUD och JOIN i Chinook</p>
 </section>
 
 <section class="slide">
-  <h2>Gruppövning: så jobbar ni</h2>
-<ul>
-  <li>Grupper om <b>fyra</b> i breakout rooms. <b>En person delar skärm</b> och skriver.</li>
-  <li>De andra tänker högt, föreslår och kontrollerar. Byt gärna vem som skriver.</li>
-</ul>
-<p class="etikett">Repetition: de tre reglerna</p>
-<div class="scroll"><table>
-  <tr><th>Regel</th><th>Betyder</th><th>Fråga er</th></tr>
-  <tr><td><b>1NF</b></td><td>Ett värde per cell</td><td>Finns det en lista eller två uppgifter i samma cell?</td></tr>
-  <tr><td><b>2NF</b></td><td>Allt beror på <b>hela</b> nyckeln</td><td>Om nyckeln har två kolumner: beror kolumnen bara på den ena?</td></tr>
-  <tr><td><b>3NF</b></td><td>Allt beror <b>bara</b> på nyckeln</td><td>Beror kolumnen egentligen på en annan kolumn som inte är nyckeln?</td></tr>
-</table></div>
-</section>
-
-<section class="slide bredare">
-  <h2>Konsertbokningarna och uppgifterna</h2>
-<div class="scroll bred"><table>
-  <tr><th>BokningNr</th><th>Bokningsdatum</th><th>Kund</th><th>Kontakt</th><th>Artist</th><th>Konsertdatum</th><th>Arena</th><th>Stad</th><th>Biljettyp</th><th>Pris</th><th>Antal</th></tr>
-  <tr><td>1001</td><td>2026-10-02</td><td>Anna Berg</td><td>anna.berg@mail.se, 070-111 22 33</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td><td>Ståplats</td><td>895</td><td>2</td></tr>
-  <tr><td>1001</td><td>2026-10-02</td><td>Anna Berg</td><td>anna.berg@mail.se, 070-111 22 33</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td><td>Sittplats</td><td>1095</td><td>1</td></tr>
-  <tr><td>1002</td><td>2026-10-03</td><td>Omar Ali</td><td>omar.ali@mail.se, 073-444 55 66</td><td>Håkan Hellström</td><td>2027-06-12</td><td>Ullevi</td><td>Göteborg</td><td>Ståplats</td><td>895</td><td>4</td></tr>
-  <tr><td>1003</td><td>2026-10-05</td><td>Anna Berg</td><td>anna@jobbet.se, 070-111 22 33</td><td>Ghost</td><td>2027-03-20</td><td>Scandinavium</td><td>Göteborg</td><td>Sittplats</td><td>990</td><td>2</td></tr>
-  <tr><td>1004</td><td>2026-10-07</td><td>Lisa Ek</td><td>lisa.ek@mail.se</td><td>Ghost</td><td>2027-03-22</td><td>Avicii Arena</td><td>Stockholm</td><td>Ståplats</td><td>790</td><td>1</td></tr>
-  <tr><td>1005</td><td>2026-10-09</td><td>Omar Ali</td><td>omar.ali@mail.se, 073-444 55 66</td><td>First Aid Kit</td><td>2027-05-08</td><td>Avicii Arena</td><td>Stockholm</td><td>Sittplats</td><td>850</td><td>2</td></tr>
-</table></div>
-<ol style="font-size:1.05rem;margin-top:14px">
-  <li><b>Hitta problemen.</b> Var finns redundans? Ett exempel på varje anomali.</li>
-  <li><b>Primärnyckel.</b> Vad gör varje rad unik?</li>
-  <li><b>Normalisera till 3NF.</b> Motivera varje uppdelning med ett beroende.</li>
-  <li><b>Skapa tabellerna</b> med mallarna. Minst en <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> och <code>DEFAULT</code>.</li>
-  <li><b>CRUD.</b> <code>INSERT</code> all data. Rätta Annas e-post till <i>anna.berg@mail.se</i>. Lisa avbokar. Visa alla bokningar med <code>JOIN</code>.</li>
-</ol>
-<p class="box" style="font-size:1.05rem">Ni behöver <b>inte</b> rita ett eget ER-diagram – låt SSMS rita det. Allt finns också på <a href="databaser-gruppovning.html">sidan Gruppövning</a>.</p>
-</section>
-
-<section class="slide bredare">
-  <h2>Kom igång: SQL-mallar och ER-diagram i SSMS</h2>
-<div class="tva-kol" style="align-items:start">
-<div>
-<p class="etikett">SQL-mallar</p>
-<pre><code class="sql nohighlight">-- 1. Skapa databasen och börja använda den
-CREATE DATABASE Konsert;
-GO
-USE Konsert;
-GO
-
--- 2. Skapa en tabell – fyll i kolumnerna
-CREATE TABLE Kund (
-
-);
-
--- 3. Lägg in data – fyll i värdena
-INSERT INTO Kund (Namn, Email, Telefon)
-VALUES (    ,     ,     );</code></pre>
-<p style="font-size:1rem">Upprepa steg 2 och 3 för varje tabell. Skapa <b>en</b>-sidan först, t.ex. <code>Kund</code> före <code>Bokning</code>.</p>
-</div>
-<div>
-<p class="etikett">ER-diagram i SSMS</p>
-<ol style="font-size:1.05rem;margin-top:0">
-  <li><b>Object Explorer</b>: expandera databasen <code>Konsert</code>.</li>
-  <li>Högerklicka på <b>Database Diagrams</b> → <b>New Database Diagram</b>.</li>
-  <li>Frågar SSMS om stödobjekt – välj <b>Yes</b>.</li>
-  <li>Markera alla tabeller → <b>Add</b> → <b>Close</b>.</li>
-  <li>Dra tabellerna så att linjerna syns. Spara med <b>Ctrl+S</b>.</li>
-</ol>
-<p class="box" style="font-size:1rem">Felet <i>"does not have a valid owner"</i>? Kör <code>ALTER AUTHORIZATION ON DATABASE::Konsert TO sa;</code></p>
-</div>
-</div>
-</section>
-
-<section class="slide bredare">
-  <h2>Exempel och facit</h2>
-<div class="tva-kol" style="align-items:start">
-<div>
-<details class="tips"><summary>Exempel 1 som inte är normaliserat</summary>
-<div class="scroll"><table style="font-size:.9rem">
-  <tr><th>BokningNr (<span class="pk">PK</span>)</th><th>Biljettyp (<span class="pk">PK</span>)</th><th>Antal</th><th>Kundnamn</th></tr>
-  <tr><td>1001</td><td>Ståplats</td><td>2</td><td class="upprepad">Anna Berg</td></tr>
-  <tr><td>1001</td><td>Sittplats</td><td>1</td><td class="upprepad">Anna Berg</td></tr>
-  <tr><td>1002</td><td>Ståplats</td><td>4</td><td>Omar Ali</td></tr>
-</table></div>
-<p style="font-size:1rem"><b>Bryter mot 2NF.</b> <code>Kundnamn</code> beror bara på <code>BokningNr</code>, inte på hela nyckeln. Kunden hör till bokningen.</p>
-</details>
-<details class="tips"><summary>Exempel 2 som inte är normaliserat</summary>
-<div class="scroll"><table style="font-size:.9rem">
-  <tr><th>KonsertId (<span class="pk">PK</span>)</th><th>Artist</th><th>Arena</th><th>Stad</th></tr>
-  <tr><td>2</td><td>Ghost</td><td>Scandinavium</td><td>Göteborg</td></tr>
-  <tr><td>3</td><td>Ghost</td><td class="upprepad">Avicii Arena</td><td class="upprepad">Stockholm</td></tr>
-  <tr><td>4</td><td>First Aid Kit</td><td class="upprepad">Avicii Arena</td><td class="upprepad">Stockholm</td></tr>
-</table></div>
-<p style="font-size:1rem"><b>Bryter mot 3NF.</b> <code>Stad</code> beror på <code>Arena</code>: <code>KonsertId → Arena → Stad</code>. Arena och artist blir egna tabeller.</p>
-</details>
-</div>
-<div>
-<details class="tips"><summary>Facit: ER-diagram</summary>
-<figure class="shot" style="margin:8px 0"><img src="db-konsert-facit-er.svg" alt="Facit: ER-diagram med tabellerna Kund, Bokning, Bokningsrad, Biljettyp, Konsert, Artist och Arena" style="background:#fffdf8"></figure>
-<p style="font-size:1rem">Sju tabeller. Det finns fler rimliga lösningar – det viktiga är att ni kan motivera era val.</p>
-</details>
-</div>
-</div>
-</section>
-
-<section class="slide">
-  <h2>Klara? Övningar i Chinook</h2>
+  <h2>Övningar i Chinook</h2>
 <div class="tva-kol" style="align-items:start">
 <ol style="margin:0;font-size:1.05rem">
   <li>Lägg till dig själv som kund, <code>CustomerId</code> 60, med Jane Peacock (<code>EmployeeId</code> 3) som supportkontakt.</li>
@@ -1331,7 +1228,7 @@ VALUES (    ,     ,     );</code></pre>
 <p>Skriv i chatten:</p>
 <ol>
   <li>Förklara med egna ord skillnaden mellan 2NF och 3NF.</li>
-  <li>Vilket val i gruppövningen var svårast att motivera?</li>
+  <li>Vilken av normalformerna var svårast att förstå?</li>
   <li>Varför ska man köra en <code>SELECT</code> innan en <code>UPDATE</code>?</li>
   <li>En fråga du vill ha svar på på onsdag med Christoffer.</li>
 </ol>
@@ -1357,7 +1254,6 @@ VALUES (    ,     ,     );</code></pre>
   <tr><th>Innehåll</th><th>Interaktion</th></tr>
   <tr><td><code>UPDATE</code>, <code>DELETE</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>GROUP BY</code>, <code>HAVING</code></td><td>Problemlösning tillsammans, parövningar och gemensam felsökning av frågor</td></tr>
 </table></div>
-<p class="box">Ta med din normaliserade konsertdatabas – den blir bra att öva på.</p>
 </section>
 
 <section class="slide bild">
