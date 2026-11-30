@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <title>Constraints är databasens dörrvakt: rader som bryter mot reglerna stoppas, rader som följer dem släpps in i tabellen</title>
+  <rect width="960" height="440" fill="#fffdf8"/>
+
+  <!-- Inkommande rader -->
+  <g font-size="17">
+    <rect x="24" y="60" width="250" height="56" rx="10" fill="#ffffff" stroke="#ddd6c8" stroke-width="2"/>
+    <text x="40" y="84" fill="#5b6474" font-size="13">INSERT INTO InvoiceLine</text>
+    <text x="40" y="106" fill="#1c2433" font-family="Consolas, Menlo, monospace">Quantity = 2</text>
+
+    <rect x="24" y="170" width="250" height="56" rx="10" fill="#ffffff" stroke="#ddd6c8" stroke-width="2"/>
+    <text x="40" y="194" fill="#5b6474" font-size="13">INSERT INTO InvoiceLine</text>
+    <text x="40" y="216" fill="#1c2433" font-family="Consolas, Menlo, monospace">Quantity = 0</text>
+
+    <rect x="24" y="280" width="250" height="56" rx="10" fill="#ffffff" stroke="#ddd6c8" stroke-width="2"/>
+    <text x="40" y="304" fill="#5b6474" font-size="13">INSERT INTO Customer</text>
+    <text x="40" y="326" fill="#1c2433" font-family="Consolas, Menlo, monospace">Email = NULL</text>
+  </g>
+
+  <!-- Pilar fram till dörrvakten -->
+  <g stroke="#5b6474" stroke-width="3" fill="none">
+    <path d="M280 88 L360 88"/>
+    <path d="M280 198 L360 198"/>
+    <path d="M280 308 L360 308"/>
+  </g>
+
+  <!-- Dörrvakten -->
+  <g>
+    <rect x="370" y="30" width="200" height="380" rx="14" fill="#1c2433"/>
+    <text x="470" y="64" text-anchor="middle" fill="#f08a3c" font-size="20" font-weight="700">CONSTRAINTS</text>
+    <!-- figur -->
+    <circle cx="470" cy="112" r="24" fill="#ece8df"/>
+    <rect x="440" y="140" width="60" height="72" rx="14" fill="#b4530f"/>
+    <!-- checklista -->
+    <rect x="400" y="226" width="140" height="160" rx="8" fill="#fffdf8"/>
+    <rect x="452" y="218" width="36" height="14" rx="4" fill="#5b6474"/>
+    <g font-size="15" fill="#1c2433" font-family="Consolas, Menlo, monospace">
+      <text x="414" y="258">NOT NULL</text>
+      <text x="414" y="290">UNIQUE</text>
+      <text x="414" y="322">CHECK</text>
+      <text x="414" y="354">DEFAULT</text>
+    </g>
+    <g stroke="#ddd6c8" stroke-width="1">
+      <path d="M412 268 H528"/><path d="M412 300 H528"/><path d="M412 332 H528"/>
+    </g>
+  </g>
+
+  <!-- Resultat: släpps in -->
+  <g>
+    <path d="M580 88 L700 88" stroke="#15803d" stroke-width="4" fill="none"/>
+    <path d="M690 76 L706 88 L690 100" stroke="#15803d" stroke-width="4" fill="none" stroke-linejoin="round"/>
+    <circle cx="630" cy="60" r="16" fill="#15803d"/>
+    <path d="M622 60 L628 66 L639 54" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Resultat: stoppas -->
+  <g font-size="14">
+    <circle cx="610" cy="198" r="18" fill="#b91c1c"/>
+    <path d="M603 191 L617 205 M617 191 L603 205" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="638" y="194" fill="#b91c1c" font-weight="700">Stopp!</text>
+    <text x="638" y="214" fill="#1c2433" font-family="Consolas, Menlo, monospace">CHECK (Quantity &gt; 0)</text>
+
+    <circle cx="610" cy="308" r="18" fill="#b91c1c"/>
+    <path d="M603 301 L617 315 M617 301 L603 315" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="638" y="304" fill="#b91c1c" font-weight="700">Stopp!</text>
+    <text x="638" y="324" fill="#1c2433" font-family="Consolas, Menlo, monospace">Email är NOT NULL</text>
+  </g>
+
+  <!-- Tabellen -->
+  <g font-size="15">
+    <rect x="716" y="40" width="220" height="140" rx="8" fill="#ffffff" stroke="#ddd6c8" stroke-width="2"/>
+    <rect x="716" y="40" width="220" height="32" rx="8" fill="#1c2433"/>
+    <rect x="716" y="60" width="220" height="12" fill="#1c2433"/>
+    <text x="826" y="62" text-anchor="middle" fill="#ece8df" font-weight="700">InvoiceLine</text>
+    <path d="M716 108 H936 M716 144 H936" stroke="#ddd6c8"/>
+    <text x="730" y="96" fill="#5b6474" font-family="Consolas, Menlo, monospace">… Quantity = 1</text>
+    <text x="730" y="132" fill="#5b6474" font-family="Consolas, Menlo, monospace">… Quantity = 1</text>
+    <rect x="718" y="146" width="216" height="32" fill="#dcfce7"/>
+    <text x="730" y="168" fill="#15803d" font-weight="700" font-family="Consolas, Menlo, monospace">… Quantity = 2</text>
+  </g>
+
+  <text x="480" y="432" text-anchor="middle" fill="#5b6474" font-size="15">Databasen kontrollerar reglerna för varje rad – oavsett vilket program som skickar den.</text>
+</svg>
